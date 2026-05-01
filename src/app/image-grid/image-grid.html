@@ -1,0 +1,36 @@
+<section class="pt-10 px-4 min-h-[calc(100vh-200px)]">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+
+        @for (image of images$ | async; track $index) {
+        <article
+            class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1">
+            <div class="aspect-4/3 w-full overflow-hidden bg-surface-container">
+                <img [alt]="image.title"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-in-out"
+                    [src]="image.imageURL">
+            </div>
+            <div
+                class="p-stack-sm flex justify-between items-center bg-surface-container-lowest absolute bottom-0 w-full translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out border-t border-surface-container-low backdrop-blur-md bg-white/90 px-4 py-2">
+                <div class="grow">
+                    <h3 class="font-label-md text-label-md text-on-surface truncate pr-4">{{image.title}}</h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button (click)="favoriteImage($index)"
+                        class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors duration-200 px-2 py-1 rounded hover:bg-surface-container-low">
+                        <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        <span class="font-label-md text-[12px]">{{image.favorites}}</span>
+                    </button>
+                    <button (click)="deleteImage($index)"
+                        class="flex items-center justify-center w-8 h-8 text-outline hover:text-error transition-colors duration-200 rounded-full hover:bg-error-container">
+                        <span class="material-symbols-outlined text-[20px]">delete</span>
+                    </button>
+                </div>
+            </div>
+        </article>
+        } @empty {
+        <p class="text-lg text-gray-500 col-span-full text-center">No se han encontrado imagenes. ¿Por qué no
+            subes una?</p>
+        }
+
+    </div>
+</section>

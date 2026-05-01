@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+@plugin "daisyui";
+
+@theme {
+  --color-my-blue: #3525cd;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1;
+}
